@@ -34,3 +34,11 @@ jobs:
           BOT_URL: ${{ secrets.BOT_URL }}
           BOT_CLAVE: ${{ secrets.BOT_CLAVE }}
         run: node scripts/correo-cron.js
+
+      - name: Facturas al sistema contable
+        env:
+          CORREO_USUARIO: ${{ secrets.CORREO_USUARIO }}
+          CORREO_CLAVE: ${{ secrets.CORREO_CLAVE }}
+          CORREO_IMAP_HOST: ${{ secrets.CORREO_IMAP_HOST }}
+          PD_CLAVE: ${{ secrets.PD_CLAVE }}
+        run: node scripts/facturas-correo.js

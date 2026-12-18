@@ -299,6 +299,13 @@ export class ClienteImap {
     }
   }
 
+  // Mensaje completo en bytes crudos (para extraer adjuntos).
+  async bruto(uid) {
+    const r = await this.comando(`UID FETCH ${uid} (UID BODY.PEEK[])`);
+    for (const p of r.partes) if (p.datos && p.datos.length) return p.datos;
+    return null;
+  }
+
   // Mensaje completo (cabeceras + cuerpo), ya decodificado a texto legible.
   async completo(uid) {
     const r = await this.comando(`UID FETCH ${uid} (UID BODY.PEEK[])`);
